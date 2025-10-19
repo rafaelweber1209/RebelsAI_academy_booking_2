@@ -1,0 +1,109 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                ║
+║                    📚 DOCUMENTATION IS ORGANIZED IN /docs 📚                  ║
+║                                                                                ║
+║  Your knowledge base is now well-structured and easy to navigate!             ║
+║                                                                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+🎯 WHAT DO YOU WANT TO DO?
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  1️⃣  SETUP NOTION CONNECTION                                              │
+│      Go to: docs/1-setup/NOTION_SETUP_GUIDE.md                            │
+│      └─ 8-step guide to get Notion connected                              │
+│      └─ Common mistakes to avoid                                           │
+│      └─ Troubleshooting                                                   │
+│                                                                             │
+│  2️⃣  DEBUG AN ERROR / LEARN FROM MISTAKES                                 │
+│      Go to: docs/2-learn/QUICK_TROUBLESHOOTING.md                         │
+│      └─ Fast error lookup                                                 │
+│      └─ Solutions with curl commands                                      │
+│      └─ Understanding why it happened                                     │
+│                                                                             │
+│  3️⃣  DEPLOY TO PRODUCTION                                                 │
+│      Go to: docs/3-deploy/RAILWAY_SETUP.md                               │
+│      └─ Step-by-step Railway deployment                                   │
+│      └─ Environment variables                                             │
+│                                                                             │
+│  4️⃣  UNDERSTAND EVERYTHING                                                │
+│      Go to: docs/README.md                                                │
+│      └─ Complete documentation hub                                        │
+│      └─ All available resources                                           │
+│      └─ Detailed explanations                                             │
+│                                                                             │
+│  5️⃣  FIND OLD/ARCHIVED DOCS                                               │
+│      Go to: docs/archive/README.md                                        │
+│      └─ Historical reference                                              │
+│      └─ Old test reports and plans                                        │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+📁 FOLDER STRUCTURE:
+
+docs/
+├── README.md                           ← Start here if unsure
+├── 1-setup/                            ← FOR SETUP
+│   ├── README.md
+│   ├── QUICK_START.md
+│   └── NOTION_SETUP_GUIDE.md          ⭐ MOST IMPORTANT
+├── 2-learn/                            ← FOR DEBUGGING
+│   ├── README.md
+│   ├── DEBUGGING_LESSONS.md
+│   ├── LEARNED_LESSONS_VISUAL.md
+│   └── QUICK_TROUBLESHOOTING.md       ⭐ BOOKMARK THIS
+├── 3-deploy/                           ← FOR DEPLOYMENT
+│   ├── README.md
+│   └── RAILWAY_SETUP.md
+└── archive/                            ← OLD DOCS (reference only)
+    ├── README.md
+    └── [8 historical files]
+
+
+🚀 QUICK START (FOR NOTION CONNECTION):
+
+This is the minimum you need:
+
+  1. Read: docs/1-setup/NOTION_SETUP_GUIDE.md
+  2. Pay special attention to: "Common Mistakes to Avoid"
+  3. Follow the 8 steps carefully
+  4. If stuck: Check docs/2-learn/QUICK_TROUBLESHOOTING.md
+  5. Done! ✓
+
+
+⏱️  TIME ESTIMATES:
+
+  Setup (complete):        30 minutes
+  Setup (quick):           5 minutes
+  Debugging an error:      10 minutes
+  Learning all lessons:    45 minutes
+  Deployment:             15 minutes
+
+
+✨ KEY POINTS:
+
+  ✓ Setup guide has everything you need
+  ✓ Common mistakes section is CRITICAL
+  ✓ Error lookup table is a lifesaver
+  ✓ Old docs are archived but available
+  ✓ Each folder is self-contained
+  ✓ READMEs guide you to right file
+
+
+🆘 STUCK?
+
+  1. Check docs/2-learn/QUICK_TROUBLESHOOTING.md
+  2. Find your error message
+  3. Try the solution
+  4. Still stuck? Read the full explanation in DEBUGGING_LESSONS.md
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+👉 NEXT STEP: Go to docs/README.md or directly to:
+
+              docs/1-setup/NOTION_SETUP_GUIDE.md
+

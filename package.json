@@ -1,0 +1,19 @@
+{
+  "name": "rebelsai-booking-platform",
+  "version": "1.0.0",
+  "description": "RebelsAI Academy Booking Platform - Customer booking system with Notion integration",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "type-check": "npm run type-check -w server && npm run type-check -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rebels Academy - Training Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .dashboard {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-box {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 100px;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .trainer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .trainer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .trainer-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .trainer-count {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-not-started {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .status-in-progress {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .status-completed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .grid-full {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏋️ Rebels Academy Training Dashboard</h1>
+            <p>Real-time training analytics and team management</p>
+        </div>
+        
+        <div class="dashboard" id="dashboard">
+            <div class="loading">
+                <p>Loading your dashboard...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // NOTE: This method has limitations in embedded Notion blocks
+        // If this doesn't work, use the external dashboard (Option 2) instead
+        
+        const API_URL = 'http://localhost:3333/api';
+        
+        async function loadDashboard() {
+            try {
+                // Fetch bookings from your backend API
+                const response = await fetch(`${API_URL}/bookings`);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch bookings');
+                }
+                
+                const bookings = await response.json();
+                
+                // Process data
+                const trainerStats = {};
+                const statusStats = { 'Not started': 0, 'In progress': 0, 'Completed': 0 };
+                
+                bookings.forEach(booking => {
+                    // Trainer stats
+                    const trainer = booking.assignedTrainer || 'Unassigned';
+                    if (!trainerStats[trainer]) {
+                        trainerStats[trainer] = 0;
+                    }
+                    trainerStats[trainer]++;
+                    
+                    // Status stats
+                    const status = booking.status || 'Not started';
+                    statusStats[status]++;
+                });
+                
+                // Render dashboard
+                renderDashboard(bookings, trainerStats, statusStats);
+                
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                document.getElementById('dashboard').innerHTML = `
+                    <div class="error grid-full">
+                        <strong>Error loading dashboard:</strong> ${error.message}
+                        <p style="margin-top: 10px; font-size: 14px;">
+                            This embed requires access to your API. If you're using this in Notion, 
+                            consider using the external dashboard option instead.
+                        </p>
+                    </div>
+                `;
+            }
+        }
+        
+        function renderDashboard(bookings, trainerStats, statusStats) {
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = '';
+            
+            // Key Stats Card
+            const totalClients = bookings.length;
+            const totalTrainers = Object.keys(trainerStats).length;
+            const avgClientsPerTrainer = (totalClients / totalTrainers).toFixed(1);
+            
+            dashboard.innerHTML += `
+                <div class="card grid-full">
+                    <h3>📊 Key Statistics</h3>
+                    <div class="stat-box">
+                        <div class="stat">
+                            <div class="stat-number">${totalClients}</div>
+                            <div class="stat-label">Total Clients</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">${totalTrainers}</div>
+                            <div class="stat-label">Team Members</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">${avgClientsPerTrainer}</div>
+                            <div class="stat-label">Avg per Trainer</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Trainer Workload Card
+            dashboard.innerHTML += `
+                <div class="card">
+                    <h3>👥 Trainer Workload</h3>
+                    <div class="trainer-list">
+                        ${Object.entries(trainerStats)
+                            .sort((a, b) => b[1] - a[1])
+                            .map(([trainer, count]) => `
+                                <div class="trainer-item">
+                                    <span class="trainer-name">${trainer}</span>
+                                    <span class="trainer-count">${count} clients</span>
+                                </div>
+                            `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Status Breakdown Card
+            dashboard.innerHTML += `
+                <div class="card">
+                    <h3>🎯 Training Status</h3>
+                    <div class="trainer-list">
+                        <div class="trainer-item">
+                            <span class="trainer-name">Not Started</span>
+                            <span class="status-badge status-not-started">${statusStats['Not started']} trainings</span>
+                        </div>
+                        <div class="trainer-item">
+                            <span class="trainer-name">In Progress</span>
+                            <span class="status-badge status-in-progress">${statusStats['In progress']} trainings</span>
+                        </div>
+                        <div class="trainer-item">
+                            <span class="trainer-name">Completed</span>
+                            <span class="status-badge status-completed">${statusStats['Completed']} trainings</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Status Distribution Chart
+            dashboard.innerHTML += `
+                <div class="card">
+                    <h3>📈 Status Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            `;
+            
+            // Trainer Distribution Chart
+            dashboard.innerHTML += `
+                <div class="card">
+                    <h3>📋 Trainer Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="trainerChart"></canvas>
+                    </div>
+                </div>
+            `;
+            
+            // After rendering, create charts
+            setTimeout(() => {
+                createCharts(trainerStats, statusStats);
+            }, 100);
+        }
+        
+        function createCharts(trainerStats, statusStats) {
+            // Status Distribution Chart
+            const statusCtx = document.getElementById('statusChart');
+            if (statusCtx) {
+                new Chart(statusCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Not Started', 'In Progress', 'Completed'],
+                        datasets: [{
+                            data: [
+                                statusStats['Not started'],
+                                statusStats['In progress'],
+                                statusStats['Completed']
+                            ],
+                            backgroundColor: ['#ffc107', '#17a2b8', '#28a745'],
+                            borderColor: ['#fff', '#fff', '#fff'],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Trainer Distribution Chart
+            const trainerCtx = document.getElementById('trainerChart');
+            if (trainerCtx) {
+                const trainers = Object.keys(trainerStats);
+                const counts = Object.values(trainerStats);
+                
+                new Chart(trainerCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: trainers,
+                        datasets: [{
+                            label: 'Number of Clients',
+                            data: counts,
+                            backgroundColor: '#667eea',
+                            borderColor: '#667eea',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: Math.max(...counts) + 1
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Load dashboard when page loads
+        loadDashboard();
+    </script>
+</body>
+</html>
