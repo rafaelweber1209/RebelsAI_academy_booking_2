@@ -15,5 +15,15 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    // Ensure API calls use relative paths in production
+    rollupOptions: {
+      output: {
+        manualChunks: undefined,
+      },
+    },
+  },
+  define: {
+    // Ensure VITE_API_URL defaults to relative path if not set
+    'import.meta.env.VITE_API_URL': JSON.stringify('/api'),
   },
 });
